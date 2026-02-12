@@ -1,0 +1,365 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-single-page-marketing-website-for-versadent-dental-and-orthodontic-center-with-the-following-sections-in-order-hero-about-services-grid-why-choose-us-appointment-booking-google-map-testimonials-contact-footer",
+      "featureTitle": "Create a single-page marketing website for “Versadent – Dental and Orthodontic Center” with the following sections in order: Hero, About, Services (grid), Why Choose Us, Appointment Booking, Google Map, Testimonials, Contact, Footer.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/Footer.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/components/sections/AboutSection.tsx",
+        "frontend/src/components/sections/AppointmentBookingSection.tsx",
+        "frontend/src/components/sections/ContactSection.tsx",
+        "frontend/src/components/sections/HeroSection.tsx",
+        "frontend/src/components/sections/MapSection.tsx",
+        "frontend/src/components/sections/ServicesSection.tsx",
+        "frontend/src/components/sections/TestimonialsSection.tsx",
+        "frontend/src/components/sections/WhyChooseUsSection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-requested-design-system-across-the-site-clean-minimal-premium-medical-aesthetic-white-background-teal-deep-blue-accent-palette-matched-to-the-provided-logo-rounded-corners-12-16px-soft-shadows-modern-sans-serif-typography-use-a-web-safe-stack-approximating-poppins-inter-lato-spacious-layout-with-clear-hierarchy-subtle-hover-states-smooth-scroll-and-subtle-in-view-animations",
+      "featureTitle": "Implement the requested design system across the site: clean/minimal premium medical aesthetic; white background; teal + deep blue accent palette matched to the provided logo; rounded corners (12–16px); soft shadows; modern sans-serif typography (use a web-safe stack approximating Poppins/Inter/Lato); spacious layout with clear hierarchy; subtle hover states; smooth scroll and subtle in-view animations.",
+      "files": [
+        "frontend/src/hooks/useInViewAnimation.ts",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-hero-section-with-a-large-dental-clinic-banner-image-headline-premium-dental-orthodontic-care-in-hyderabad-subheadline-advanced-painless-affordable-dental-treatments-and-three-ctas-book-appointment-scrolls-to-booking-form-whatsapp-now-opens-whatsapp-chat-with-a-prefilled-message-and-call-91-93468-21731-tel-link",
+      "featureTitle": "Build the Hero section with a large dental/clinic banner image, headline “Premium Dental & Orthodontic Care in Hyderabad”, subheadline “Advanced, Painless & Affordable Dental Treatments”, and three CTAs: “Book Appointment” (scrolls to booking form), “WhatsApp Now” (opens WhatsApp chat with a prefilled message), and “Call +91 93468 21731” (tel: link).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/sections/HeroSection.tsx",
+        "frontend/src/lib/clinicInfo.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-sticky-header-with-navigation-links-and-a-persistent-book-appointment-button-add-a-floating-whatsapp-button-fixed-to-the-bottom-right-corner-across-the-site",
+      "featureTitle": "Add a sticky header with navigation links and a persistent “Book Appointment” button; add a floating WhatsApp button fixed to the bottom-right corner across the site.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/conversion/FloatingWhatsAppButton.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-about-section-titled-about-versadent-with-a-concise-trust-building-paragraph-emphasizing-experienced-dental-professionals-advanced-orthodontic-treatments-patient-centered-care-and-modern-equipment",
+      "featureTitle": "Implement the About section titled “About Versadent” with a concise trust-building paragraph emphasizing experienced dental professionals, advanced orthodontic treatments, patient-centered care, and modern equipment.",
+      "files": [
+        "frontend/src/components/sections/AboutSection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-services-section-as-a-responsive-grid-with-8-service-cards-each-including-an-icon-a-2-3-line-description-and-a-book-now-mini-cta-that-scrolls-to-the-booking-form-and-preselects-the-relevant-treatment-in-the-form-dropdown-general-dentistry-orthodontics-braces-aligners-teeth-whitening-dental-implants-root-canal-treatment-smile-makeover-pediatric-dentistry-tooth-extraction",
+      "featureTitle": "Implement the Services section as a responsive grid with 8 service cards, each including an icon, a 2–3 line description, and a “Book Now” mini CTA that scrolls to the booking form and preselects the relevant treatment in the form dropdown: General Dentistry; Orthodontics (Braces & Aligners); Teeth Whitening; Dental Implants; Root Canal Treatment; Smile Makeover; Pediatric Dentistry; Tooth Extraction.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/sections/AppointmentBookingSection.tsx",
+        "frontend/src/components/sections/ServicesSection.tsx",
+        "frontend/src/lib/services.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-the-why-choose-us-section-using-icon-bullet-points-for-experienced-doctors-advanced-technology-sterilized-equipment-affordable-pricing-personalized-treatment-plans-emergency-dental-care",
+      "featureTitle": "Create the “Why Choose Us” section using icon bullet points for: Experienced Doctors; Advanced Technology; Sterilized Equipment; Affordable Pricing; Personalized Treatment Plans; Emergency Dental Care.",
+      "files": [
+        "frontend/src/components/sections/WhyChooseUsSection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-appointment-booking-section-with-a-clean-mobile-optimized-form-containing-name-phone-email-treatment-required-dropdown-preferred-date-message-and-a-primary-submit-button-labeled-confirm-appointment-on-submit-store-the-appointment-request-in-the-backend-and-show-an-on-page-confirmation-also-provide-or-automatically-trigger-an-option-to-open-whatsapp-with-a-prefilled-summary-of-the-submitted-details-to-the-clinic-number-91-93468-21731",
+      "featureTitle": "Build the Appointment Booking section with a clean, mobile-optimized form containing: Name, Phone, Email, Treatment Required (dropdown), Preferred Date, Message, and a primary submit button labeled “Confirm Appointment”. On submit, store the appointment request in the backend and show an on-page confirmation; also provide (or automatically trigger) an option to open WhatsApp with a prefilled summary of the submitted details to the clinic number +91 93468 21731.",
+      "files": [
+        "frontend/src/components/sections/AppointmentBookingSection.tsx",
+        "frontend/src/lib/whatsapp.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-embed-google-maps-in-a-dedicated-section-with-heading-visit-our-clinic-in-hastinapuram-hyderabad-using-the-provided-address-srimukhi-complex-8-7-5-6-nagarjuna-sagar-rd-hastinapuram-central-colony-hasthinapuram-central-laxmi-narashima-puram-colony-nagarajuna-hyderabad-telangana-500079-india",
+      "featureTitle": "Embed Google Maps in a dedicated section with heading “Visit Our Clinic in Hastinapuram, Hyderabad”, using the provided address: “Srimukhi Complex, 8-7-5/6, Nagarjuna Sagar Rd, Hastinapuram Central Colony, Hasthinapuram Central, Laxmi Narashima Puram Colony, Nagarajuna, Hyderabad, Telangana 500079, India”.",
+      "files": [
+        "frontend/src/components/sections/MapSection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-testimonials-section-containing-3-5-patient-testimonials-with-star-ratings-and-names-initials-use-placeholder-safe-content-that-reads-realistic-but-does-not-claim-verifiable-medical-outcomes",
+      "featureTitle": "Create a Testimonials section containing 3–5 patient testimonials with star ratings and names/initials (use placeholder-safe content that reads realistic but does not claim verifiable medical outcomes).",
+      "files": [
+        "frontend/src/components/sections/TestimonialsSection.tsx",
+        "frontend/src/lib/testimonials.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-contact-section-showing-the-full-address-click-to-call-phone-number-91-93468-21731-a-whatsapp-button-and-working-hours-use-clear-placeholders-if-exact-hours-are-not-provided",
+      "featureTitle": "Implement the Contact section showing the full address, click-to-call phone number (+91 93468 21731), a WhatsApp button, and working hours (use clear placeholders if exact hours are not provided).",
+      "files": [
+        "frontend/src/components/sections/ContactSection.tsx",
+        "frontend/src/lib/clinicInfo.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-footer-with-quick-links-anchors-to-page-sections-a-services-list-contact-info-social-media-placeholders-copyright-and-a-privacy-policy-link-route-or-modal-content-may-be-placeholder",
+      "featureTitle": "Create a Footer with quick links (anchors to page sections), a services list, contact info, social media placeholders, copyright, and a “Privacy Policy” link (route or modal content may be placeholder).",
+      "files": [
+        "frontend/src/components/layout/Footer.tsx",
+        "frontend/src/components/legal/PrivacyPolicyDialog.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-conversion-optimization-elements-trust-badges-sterilization-technology-experienced-doctors-style-badges-click-to-call-enabled-on-mobile-tel-links-and-an-exit-intent-appointment-popup-prompting-booking-whatsapp-desktop-via-mouse-leave-mobile-via-reasonable-alternative-such-as-delayed-prompt-or-scroll-threshold",
+      "featureTitle": "Add conversion optimization elements: trust badges (sterilization/technology/experienced doctors style badges), click-to-call enabled on mobile (tel links), and an exit-intent appointment popup prompting booking/WhatsApp (desktop via mouse-leave; mobile via reasonable alternative such as delayed prompt or scroll threshold).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/conversion/ExitIntentPopup.tsx",
+        "frontend/src/components/conversion/TrustBadges.tsx",
+        "frontend/src/components/sections/AppointmentBookingSection.tsx",
+        "frontend/src/components/sections/HeroSection.tsx",
+        "frontend/src/hooks/useExitIntentPrompt.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-on-page-seo-basics-semantic-headings-section-copy-that-naturally-includes-the-provided-target-keywords-without-keyword-stuffing-and-ensure-the-page-includes-the-specified-meta-title-and-meta-description",
+      "featureTitle": "Implement on-page SEO basics: semantic headings, section copy that naturally includes the provided target keywords (without keyword stuffing), and ensure the page includes the specified meta title and meta description.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/components/sections/AboutSection.tsx",
+        "frontend/src/components/sections/ContactSection.tsx",
+        "frontend/src/components/sections/HeroSection.tsx",
+        "frontend/src/components/sections/ServicesSection.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-json-ld-schema-markup-in-the-page-head-for-both-localbusiness-and-medicalclinic-using-the-clinic-name-address-phone-number-and-relevant-business-type-fields",
+      "featureTitle": "Add JSON-LD schema markup in the page head for both LocalBusiness and MedicalClinic, using the clinic name, address, phone number, and relevant business type fields.",
+      "files": [
+        "frontend/index.html"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-the-site-is-fully-responsive-mobile-first-and-optimized-for-fast-loading-aiming-for-2-5s-perceived-load-by-keeping-assets-optimized-and-avoiding-unnecessary-heavy-libraries",
+      "featureTitle": "Ensure the site is fully responsive (mobile-first) and optimized for fast loading, aiming for <2.5s perceived load by keeping assets optimized and avoiding unnecessary heavy libraries.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/sections/HeroSection.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-provided-uploaded-logo-image-to-the-site-branding-header-footer-and-ensure-the-chosen-teal-deep-blue-accent-colors-visually-match-the-logo-palette",
+      "featureTitle": "Add the provided uploaded logo image to the site branding (header/footer) and ensure the chosen teal/deep blue accent colors visually match the logo palette.",
+      "files": [
+        "frontend/src/components/layout/Footer.tsx",
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

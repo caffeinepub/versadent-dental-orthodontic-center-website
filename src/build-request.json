@@ -1,0 +1,360 @@
+{
+  "kind": "build_request",
+  "title": "Build Versadent dental clinic conversion-focused website with bookings, WhatsApp/call CTAs, and local SEO",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a single-page marketing website for “Versadent – Dental and Orthodontic Center” with the following sections in order: Hero, About, Services (grid), Why Choose Us, Appointment Booking, Google Map, Testimonials, Contact, Footer.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "🏗️ Website Structure:\n1️⃣ Hero Section ...\n9️⃣ Footer"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All listed sections are present on a single page and reachable via header navigation anchors.",
+        "Section order matches the requested structure.",
+        "All user-facing text is in English."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement the requested design system across the site: clean/minimal premium medical aesthetic; white background; teal + deep blue accent palette matched to the provided logo; rounded corners (12–16px); soft shadows; modern sans-serif typography (use a web-safe stack approximating Poppins/Inter/Lato); spacious layout with clear hierarchy; subtle hover states; smooth scroll and subtle in-view animations.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "🎨 Design Style:\nClean, minimal, premium medical aesthetic\nWhite background with teal and deep blue accents (match logo color palette)\nSoft shadows, rounded corners (12–16px radius)\nModern sans-serif fonts (Poppins / Inter / Lato)\n... Smooth scroll animations\nSubtle hover effects"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visual styling is consistently applied across sections (buttons, cards, inputs, headers).",
+        "Primary CTAs and links have hover/focus states and meet accessible contrast guidelines as much as feasible with the palette.",
+        "Smooth scrolling to anchors works and sections animate subtly when entering the viewport (no distracting motion)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build the Hero section with a large dental/clinic banner image, headline “Premium Dental & Orthodontic Care in Hyderabad”, subheadline “Advanced, Painless & Affordable Dental Treatments”, and three CTAs: “Book Appointment” (scrolls to booking form), “WhatsApp Now” (opens WhatsApp chat with a prefilled message), and “Call +91 93468 21731” (tel: link).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "1️⃣ Hero Section\n\nHeadline:\n“Premium Dental & Orthodontic Care in Hyderabad”\n\nSubheadline:\n“Advanced, Painless & Affordable Dental Treatments”\n\nCTA Buttons:\n🔵 Book Appointment\n🟢 WhatsApp Now\n📞 Call +91 93468 21731"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Book Appointment button scrolls/focuses the Appointment Booking section.",
+        "WhatsApp Now opens https://wa.me/ with the clinic phone number (+91 93468 21731) and a prefilled text referencing appointment request.",
+        "Call CTA uses a tel:+919346821731 link and is tappable on mobile."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Add a sticky header with navigation links and a persistent “Book Appointment” button; add a floating WhatsApp button fixed to the bottom-right corner across the site.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Sticky floating WhatsApp button on bottom right.",
+          "🔥 Conversion Optimization:\nSticky header with Book Appointment button\nFloating WhatsApp CTA"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Header remains visible on scroll and does not cover anchored sections (offset handled).",
+        "Floating WhatsApp button remains visible across sections without blocking important UI on common mobile widths.",
+        "Both sticky CTAs function correctly (scroll to booking / open WhatsApp)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Implement the About section titled “About Versadent” with a concise trust-building paragraph emphasizing experienced dental professionals, advanced orthodontic treatments, patient-centered care, and modern equipment.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "2️⃣ About Section\n\nTitle: “About Versadent”\n\nShort trust-building paragraph highlighting:\n\nExperienced dental professionals\n\nAdvanced orthodontic treatments\n\nPatient-centered care\n\nModern equipment"
+        ]
+      },
+      "acceptanceCriteria": [
+        "About section includes the requested title and covers all listed trust points in a short paragraph."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement the Services section as a responsive grid with 8 service cards, each including an icon, a 2–3 line description, and a “Book Now” mini CTA that scrolls to the booking form and preselects the relevant treatment in the form dropdown: General Dentistry; Orthodontics (Braces & Aligners); Teeth Whitening; Dental Implants; Root Canal Treatment; Smile Makeover; Pediatric Dentistry; Tooth Extraction.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "3️⃣ Services Section (Grid Layout with Icons)\n\nInclude:\n\nGeneral Dentistry\n\nOrthodontics (Braces & Aligners)\n\nTeeth Whitening\n\nDental Implants\n\nRoot Canal Treatment\n\nSmile Makeover\n\nPediatric Dentistry\n\nTooth Extraction\n\nEach service should have:\n\nIcon\n\nShort 2–3 line description\n\n“Book Now” mini CTA"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Services are displayed as a grid that collapses appropriately on mobile (e.g., 1 column on small screens).",
+        "Each service card contains an icon, description, and Book Now CTA.",
+        "Clicking a service Book Now scrolls to the booking form and sets the Treatment Required dropdown value to that service."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create the “Why Choose Us” section using icon bullet points for: Experienced Doctors; Advanced Technology; Sterilized Equipment; Affordable Pricing; Personalized Treatment Plans; Emergency Dental Care.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "4️⃣ Why Choose Us Section\n\nUse icon bullets:\n\nExperienced Doctors\n\nAdvanced Technology\n\nSterilized Equipment\n\nAffordable Pricing\n\nPersonalized Treatment Plans\n\nEmergency Dental Care"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All six bullets are present with icons and readable copy.",
+        "Layout remains scannable on mobile and desktop."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Build the Appointment Booking section with a clean, mobile-optimized form containing: Name, Phone, Email, Treatment Required (dropdown), Preferred Date, Message, and a primary submit button labeled “Confirm Appointment”. On submit, store the appointment request in the backend and show an on-page confirmation; also provide (or automatically trigger) an option to open WhatsApp with a prefilled summary of the submitted details to the clinic number +91 93468 21731.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "5️⃣ Appointment Booking Section\n\nCreate a clean form with:\n\nName\n\nPhone\n\nEmail\n\nTreatment Required (Dropdown)\n\nPreferred Date\n\nMessage\n\nCTA Button:\n“Confirm Appointment”\n\nForm should:\n\nTrigger WhatsApp redirect option\n\nSend confirmation message\n\nMobile optimized"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All requested fields exist with basic validation (required fields and sensible formats for phone/email).",
+        "Submitting the form persists the request via Motoko backend methods and returns a success response.",
+        "After success, the UI shows a confirmation state/message and offers a WhatsApp redirect with a prefilled message containing the submitted fields.",
+        "The form is usable on mobile (no horizontal scrolling, adequate tap targets)."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Backend: Implement storage and retrieval for appointment requests in the single Motoko actor, including a type for appointment requests, a create method (called by the frontend), and an admin-friendly list method for viewing submissions (no external database).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Appointment bookings"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A backend method exists to create an appointment request and returns a success result or error.",
+        "Appointment requests are stored in canister state so they remain available across calls.",
+        "A backend method exists to list saved appointment requests for basic verification/testing."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Embed Google Maps in a dedicated section with heading “Visit Our Clinic in Hastinapuram, Hyderabad”, using the provided address: “Srimukhi Complex, 8-7-5/6, Nagarjuna Sagar Rd, Hastinapuram Central Colony, Hasthinapuram Central, Laxmi Narashima Puram Colony, Nagarajuna, Hyderabad, Telangana 500079, India”.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "6️⃣ Google Map Integration\n\nEmbed Google Maps using address provided.\n\nAdd:\n“Visit Our Clinic in Hastinapuram, Hyderabad”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Map is embedded via an iframe (or equivalent embed) and renders on mobile and desktop.",
+        "The section displays the requested heading and the embedded map corresponds to the provided address as closely as possible using the embed URL."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Create a Testimonials section containing 3–5 patient testimonials with star ratings and names/initials (use placeholder-safe content that reads realistic but does not claim verifiable medical outcomes).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "7️⃣ Testimonials Section\n\nAdd 3–5 patient testimonials with star ratings."
+        ]
+      },
+      "acceptanceCriteria": [
+        "At least 3 testimonials are shown, each with a visible star rating indicator.",
+        "Testimonials layout is responsive and consistent with the site design system."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Implement the Contact section showing the full address, click-to-call phone number (+91 93468 21731), a WhatsApp button, and working hours (use clear placeholders if exact hours are not provided).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "8️⃣ Contact Section\n\nDisplay:\n\n📍 Full Address\n📞 +91 93468 21731\n🟢 WhatsApp Button\n🕒 Working Hours"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Phone number is a tel: link and WhatsApp is a wa.me link with the correct number.",
+        "Full address matches the provided address text.",
+        "Working hours are displayed in a clean format; if placeholders are used, they are clearly marked as such."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Create a Footer with quick links (anchors to page sections), a services list, contact info, social media placeholders, copyright, and a “Privacy Policy” link (route or modal content may be placeholder).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "9️⃣ Footer\n\nInclude:\n\nQuick links\n\nServices\n\nContact info\n\nSocial media placeholders\n\nCopyright\n\nPrivacy Policy"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Footer includes all requested groups and links work (anchors scroll; Privacy Policy opens a placeholder page/section)."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Add conversion optimization elements: trust badges (sterilization/technology/experienced doctors style badges), click-to-call enabled on mobile (tel links), and an exit-intent appointment popup prompting booking/WhatsApp (desktop via mouse-leave; mobile via reasonable alternative such as delayed prompt or scroll threshold).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "🔥 Conversion Optimization:\n...\nExit intent appointment popup\nTrust badges\nClick-to-call enabled on mobile"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Trust badges are visible near primary conversion areas (hero and/or booking).",
+        "Exit-intent popup appears once per session (or with a cooldown) and contains clear CTAs to Book Appointment and WhatsApp.",
+        "Popup can be dismissed and does not block core navigation permanently."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Implement on-page SEO basics: semantic headings, section copy that naturally includes the provided target keywords (without keyword stuffing), and ensure the page includes the specified meta title and meta description.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "📱 Technical Requirements:\n...\nOptimized meta tags:\n\nMeta Title:\nVersadent Dental & Orthodontic Clinic in Hyderabad | Book Appointment\n\nMeta Description:\nVersadent Dental & Orthodontic Center in Hastinapuram, Hyderabad offers advanced dental care, braces, implants & smile makeovers. Call +91 93468 21731 to book your appointment.\n\n🌐 SEO Focus Keywords:\n\nDental clinic in Hastinapuram\n\nBest dentist in Hyderabad\n\nOrthodontic clinic Hyderabad\n\nBraces treatment Hyderabad\n\nDental implants Hyderabad\n\nRoot canal treatment Hyderabad"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Document title equals: “Versadent Dental & Orthodontic Clinic in Hyderabad | Book Appointment”.",
+        "Meta description equals the provided description text.",
+        "Page uses a clear H1 in the hero and logical H2s for major sections.",
+        "Target keywords appear naturally in relevant sections (e.g., services/why choose/contact), without repetitive stuffing."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Add JSON-LD schema markup in the page head for both LocalBusiness and MedicalClinic, using the clinic name, address, phone number, and relevant business type fields.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Schema markup for:\n\nLocalBusiness\n\nMedicalClinic"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Page source contains valid JSON-LD scripts for LocalBusiness and MedicalClinic.",
+        "Schema includes at minimum: name, address, telephone, and a reasonable category/type for a dental/medical clinic."
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Ensure the site is fully responsive (mobile-first) and optimized for fast loading, aiming for <2.5s perceived load by keeping assets optimized and avoiding unnecessary heavy libraries.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "📱 Technical Requirements:\n\nFully responsive (mobile-first)\n\nFast loading (<2.5 sec)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All sections render correctly on common mobile widths (no clipped text, no overflow).",
+        "Hero image and any generated images are compressed appropriately (no excessively large files).",
+        "No obvious performance regressions such as unbounded re-renders or huge unoptimized images."
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Add the provided uploaded logo image to the site branding (header/footer) and ensure the chosen teal/deep blue accent colors visually match the logo palette.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "White background with teal and deep blue accents (match logo color palette)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Logo is visible in the header and footer.",
+        "Primary buttons/accents use teal/deep blue that harmonize with the logo’s colors."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor (no additional backend services).",
+    "Do not modify any files under frontend/src/components/ui or the immutable hook paths listed in system context; compose them instead.",
+    "Do not rely on third-party auth providers; if authentication is needed later, only Internet Identity is allowed (not required for this build).",
+    "No external databases or email/SMS providers; appointment confirmations must be handled on-page and/or via WhatsApp redirect."
+  ],
+  "nonGoals": [
+    "Implementing real-time chat or messaging beyond WhatsApp deep links.",
+    "Integrating third-party CRM/booking platforms.",
+    "Collecting/processing payments.",
+    "Building a multi-page CMS for editing services/testimonials (static content is acceptable for this build)."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Bright, clean dental clinic hero banner photo (versadent-hero.dim_1920x900.jpg)",
+      "Minimal medical abstract background pattern with teal accents (versadent-pattern.dim_1600x900.png)"
+    ],
+    "edits": [
+      "Remove the circular framing and make the background transparent (image.png > versadent-logo-transparent.dim_512x512.png)"
+    ]
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for all user-facing website copy."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [
+      "Business: Versadent – Dental and Orthodontic Center, Hyderabad; primary conversions: appointments, calls, WhatsApp enquiries; SEO focus: local Hyderabad keywords; design palette: white + teal + deep blue."
+    ],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

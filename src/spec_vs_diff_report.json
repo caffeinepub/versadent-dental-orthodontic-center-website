@@ -1,0 +1,144 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-12T06:33:52.110Z",
+  "summary": "Diff adds a single-page Versadent marketing site with most required sections, sticky header, floating WhatsApp CTA, exit-intent popup, trust badges, in-view animations, and a booking form wired to a Motoko method. However, SEO head requirements (meta title/description + JSON-LD) are not evidenced, header/footer anchor coverage is incomplete, the hero call CTA text doesn’t match the spec, and the backend appointment storage/listing appears incorrect or non-persistent based on the shown Motoko code. Also, significant unrequested auth/access-control/profile functionality is introduced.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Hero must include CTAs: “Book Appointment”, “WhatsApp Now”, and “Call +91 93468 21731” (tel link).",
+      "reason": "Hero implements a call CTA but the visible label is “Call Now”, not the required “Call +91 93468 21731”.",
+      "evidence": [
+        "frontend/src/components/sections/HeroSection.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Sticky header navigation links should allow reaching all page sections (anchors) in the requested single-page layout.",
+      "reason": "Header navLinks omit required anchors for Appointment Booking (#booking) and Google Map (#map), so those sections are not reachable via header navigation as required by REQ-1/REQ-4 acceptance criteria.",
+      "evidence": [
+        "frontend/src/components/layout/Header.tsx",
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Appointment form must include basic validation (required fields and sensible formats for phone/email).",
+      "reason": "The booking form code shown does not evidence any validation logic (no required attributes, no format checks) before submitting; it only calls mutateAsync in try/catch.",
+      "evidence": [
+        "frontend/src/components/sections/AppointmentBookingSection.tsx"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "requirement": "Backend must store appointment requests in canister state and provide create + admin-friendly list methods.",
+      "reason": "The Motoko code defines `let appointmentRequests = List.empty<AppointmentRequest>();` and then calls `appointmentRequests.add(request);` without reassigning; additionally it is not a `stable var`. This does not evidence persistent state across calls, and may not even correctly append given `List` is typically immutable. وبالتالي the storage/retrieval requirement is not clearly implemented.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "requirement": "Embedded Google Map should correspond to the provided clinic address as closely as possible using the embed URL.",
+      "reason": "The iframe embed URL uses a placeholder-like `pb` with generic coordinates and a dummy `v1234567890`, not an address-based embed tied to the provided address text.",
+      "evidence": [
+        "frontend/src/components/sections/MapSection.tsx"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Contact section must display working hours (placeholders allowed if clearly marked).",
+      "reason": "The ContactSection file is truncated before the working-hours content; there is no visible evidence that working hours are rendered and clearly marked if placeholder.",
+      "evidence": [
+        "frontend/src/components/sections/ContactSection.tsx"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Footer must include quick links (anchors to page sections) covering the site sections, plus required groups including services list, contact info, social placeholders, copyright, and a Privacy Policy link.",
+      "reason": "Footer quickLinks shown omit anchors for key requested sections such as Appointment Booking (#booking), Map (#map), and Why Choose Us (#why-choose-us). Also the file is truncated before showing services list/contact/copyright rendering, so full compliance isn’t evidenced.",
+      "evidence": [
+        "frontend/src/components/layout/Footer.tsx"
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "requirement": "Set document meta title and meta description as specified; use semantic headings and include target keywords naturally.",
+      "reason": "No changes to an HTML head file (e.g., index.html) or equivalent SEO component are shown; meta title/description requirements are not evidenced in the diff summary.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "requirement": "Add JSON-LD schema markup for both LocalBusiness and MedicalClinic in the page head.",
+      "reason": "No code or head injection is shown that adds JSON-LD scripts; requirement is not evidenced by the provided diff summary.",
+      "evidence": [
+        "frontend/src/App.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "User profile system (UserProfile type + get/save profile endpoints) gated by permissions.",
+      "reason": "BuildRequest does not ask for user profiles or profile storage; authentication is explicitly not required for this build.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Access control / authorization mixin and admin-only permissions framework (AccessControl.initState, MixinAuthorization, admin checks, secret-token initialization).",
+      "reason": "Requirements only call for an appointment create + list method; adding an authorization framework and secret token initialization is not requested and may conflict with the constraint of avoiding auth unless needed.",
+      "evidence": [
+        "backend/main.mo",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Internet Identity authentication provider/hook usage for actor creation and access control initialization.",
+      "reason": "No authentication is required for this build; the BuildRequest only states II is allowed if needed later. The diff introduces II integration and admin-token handling.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/common/InView.tsx",
+    "frontend/src/components/conversion/ExitIntentPopup.tsx",
+    "frontend/src/components/conversion/FloatingWhatsAppButton.tsx",
+    "frontend/src/components/conversion/TrustBadges.tsx",
+    "frontend/src/components/layout/Footer.tsx",
+    "frontend/src/components/layout/Header.tsx",
+    "frontend/src/components/legal/PrivacyPolicyDialog.tsx",
+    "frontend/src/components/sections/AboutSection.tsx",
+    "frontend/src/components/sections/AppointmentBookingSection.tsx",
+    "frontend/src/components/sections/ContactSection.tsx",
+    "frontend/src/components/sections/HeroSection.tsx",
+    "frontend/src/components/sections/MapSection.tsx",
+    "frontend/src/components/sections/ServicesSection.tsx",
+    "frontend/src/components/sections/TestimonialsSection.tsx",
+    "frontend/src/components/sections/WhyChooseUsSection.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useExitIntentPrompt.ts",
+    "frontend/src/hooks/useInViewAnimation.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/clinicInfo.ts",
+    "frontend/src/lib/services.ts",
+    "frontend/src/lib/testimonials.ts",
+    "frontend/src/lib/whatsapp.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

@@ -1,2 +1,3 @@
-# versadent-dental-orthodontic-center-website
-Exported from Caffeine project: Versadent Dental &amp; Orthodontic Center Website
+## Versadent Dental &amp; Orthodontic Center Website
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

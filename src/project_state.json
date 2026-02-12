@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Build a premium, modern, conversion-focused website for Versadent – Dental and Orthodontic Center (Hyderabad) optimized for appointment bookings, calls, WhatsApp enquiries, and local SEO.",
+  "architectural_notes": [
+    "Mobile-first responsive implementation required.",
+    "Performance target: fast loading (<2.5 seconds).",
+    "SEO: include optimized meta tags and LocalBusiness + MedicalClinic schema markup.",
+    "Conversion mechanics required: click-to-call, WhatsApp deep-link, sticky header CTA, floating WhatsApp button, exit-intent popup."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Bright, clean dental clinic hero banner photo (versadent-hero.dim_1920x900.jpg)\n- Minimal medical abstract background pattern with teal accents (versadent-pattern.dim_1600x900.png)\n\n## Edit Images\n- Remove the circular framing and make the background transparent (image.png > versadent-logo-transparent.dim_512x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-single-page-marketing-website-for-versadent-dental-and-orthodontic-center-with-the-following-sections-in-order-hero-about-services-grid-why-choose-us-appointment-booking-google-map-testimonials-contact-footer",
+      "title": "Create a single-page marketing website for “Versadent – Dental and Orthodontic Center” with the following sections in order: Hero, About, Services (grid), Why Choose Us, Appointment Booking, Google Map, Testimonials, Contact, Footer.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-requested-design-system-across-the-site-clean-minimal-premium-medical-aesthetic-white-background-teal-deep-blue-accent-palette-matched-to-the-provided-logo-rounded-corners-12-16px-soft-shadows-modern-sans-serif-typography-use-a-web-safe-stack-approximating-poppins-inter-lato-spacious-layout-with-clear-hierarchy-subtle-hover-states-smooth-scroll-and-subtle-in-view-animations",
+      "title": "Implement the requested design system across the site: clean/minimal premium medical aesthetic; white background; teal + deep blue accent palette matched to the provided logo; rounded corners (12–16px); soft shadows; modern sans-serif typography (use a web-safe stack approximating Poppins/Inter/Lato); spacious layout with clear hierarchy; subtle hover states; smooth scroll and subtle in-view animations.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-hero-section-with-a-large-dental-clinic-banner-image-headline-premium-dental-orthodontic-care-in-hyderabad-subheadline-advanced-painless-affordable-dental-treatments-and-three-ctas-book-appointment-scrolls-to-booking-form-whatsapp-now-opens-whatsapp-chat-with-a-prefilled-message-and-call-91-93468-21731-tel-link",
+      "title": "Build the Hero section with a large dental/clinic banner image, headline “Premium Dental & Orthodontic Care in Hyderabad”, subheadline “Advanced, Painless & Affordable Dental Treatments”, and three CTAs: “Book Appointment” (scrolls to booking form), “WhatsApp Now” (opens WhatsApp chat with a prefilled message), and “Call +91 93468 21731” (tel: link).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-sticky-header-with-navigation-links-and-a-persistent-book-appointment-button-add-a-floating-whatsapp-button-fixed-to-the-bottom-right-corner-across-the-site",
+      "title": "Add a sticky header with navigation links and a persistent “Book Appointment” button; add a floating WhatsApp button fixed to the bottom-right corner across the site.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-about-section-titled-about-versadent-with-a-concise-trust-building-paragraph-emphasizing-experienced-dental-professionals-advanced-orthodontic-treatments-patient-centered-care-and-modern-equipment",
+      "title": "Implement the About section titled “About Versadent” with a concise trust-building paragraph emphasizing experienced dental professionals, advanced orthodontic treatments, patient-centered care, and modern equipment.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-services-section-as-a-responsive-grid-with-8-service-cards-each-including-an-icon-a-2-3-line-description-and-a-book-now-mini-cta-that-scrolls-to-the-booking-form-and-preselects-the-relevant-treatment-in-the-form-dropdown-general-dentistry-orthodontics-braces-aligners-teeth-whitening-dental-implants-root-canal-treatment-smile-makeover-pediatric-dentistry-tooth-extraction",
+      "title": "Implement the Services section as a responsive grid with 8 service cards, each including an icon, a 2–3 line description, and a “Book Now” mini CTA that scrolls to the booking form and preselects the relevant treatment in the form dropdown: General Dentistry; Orthodontics (Braces & Aligners); Teeth Whitening; Dental Implants; Root Canal Treatment; Smile Makeover; Pediatric Dentistry; Tooth Extraction.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-why-choose-us-section-using-icon-bullet-points-for-experienced-doctors-advanced-technology-sterilized-equipment-affordable-pricing-personalized-treatment-plans-emergency-dental-care",
+      "title": "Create the “Why Choose Us” section using icon bullet points for: Experienced Doctors; Advanced Technology; Sterilized Equipment; Affordable Pricing; Personalized Treatment Plans; Emergency Dental Care.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-appointment-booking-section-with-a-clean-mobile-optimized-form-containing-name-phone-email-treatment-required-dropdown-preferred-date-message-and-a-primary-submit-button-labeled-confirm-appointment-on-submit-store-the-appointment-request-in-the-backend-and-show-an-on-page-confirmation-also-provide-or-automatically-trigger-an-option-to-open-whatsapp-with-a-prefilled-summary-of-the-submitted-details-to-the-clinic-number-91-93468-21731",
+      "title": "Build the Appointment Booking section with a clean, mobile-optimized form containing: Name, Phone, Email, Treatment Required (dropdown), Preferred Date, Message, and a primary submit button labeled “Confirm Appointment”. On submit, store the appointment request in the backend and show an on-page confirmation; also provide (or automatically trigger) an option to open WhatsApp with a prefilled summary of the submitted details to the clinic number +91 93468 21731.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-embed-google-maps-in-a-dedicated-section-with-heading-visit-our-clinic-in-hastinapuram-hyderabad-using-the-provided-address-srimukhi-complex-8-7-5-6-nagarjuna-sagar-rd-hastinapuram-central-colony-hasthinapuram-central-laxmi-narashima-puram-colony-nagarajuna-hyderabad-telangana-500079-india",
+      "title": "Embed Google Maps in a dedicated section with heading “Visit Our Clinic in Hastinapuram, Hyderabad”, using the provided address: “Srimukhi Complex, 8-7-5/6, Nagarjuna Sagar Rd, Hastinapuram Central Colony, Hasthinapuram Central, Laxmi Narashima Puram Colony, Nagarajuna, Hyderabad, Telangana 500079, India”.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-testimonials-section-containing-3-5-patient-testimonials-with-star-ratings-and-names-initials-use-placeholder-safe-content-that-reads-realistic-but-does-not-claim-verifiable-medical-outcomes",
+      "title": "Create a Testimonials section containing 3–5 patient testimonials with star ratings and names/initials (use placeholder-safe content that reads realistic but does not claim verifiable medical outcomes).",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-contact-section-showing-the-full-address-click-to-call-phone-number-91-93468-21731-a-whatsapp-button-and-working-hours-use-clear-placeholders-if-exact-hours-are-not-provided",
+      "title": "Implement the Contact section showing the full address, click-to-call phone number (+91 93468 21731), a WhatsApp button, and working hours (use clear placeholders if exact hours are not provided).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-footer-with-quick-links-anchors-to-page-sections-a-services-list-contact-info-social-media-placeholders-copyright-and-a-privacy-policy-link-route-or-modal-content-may-be-placeholder",
+      "title": "Create a Footer with quick links (anchors to page sections), a services list, contact info, social media placeholders, copyright, and a “Privacy Policy” link (route or modal content may be placeholder).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-conversion-optimization-elements-trust-badges-sterilization-technology-experienced-doctors-style-badges-click-to-call-enabled-on-mobile-tel-links-and-an-exit-intent-appointment-popup-prompting-booking-whatsapp-desktop-via-mouse-leave-mobile-via-reasonable-alternative-such-as-delayed-prompt-or-scroll-threshold",
+      "title": "Add conversion optimization elements: trust badges (sterilization/technology/experienced doctors style badges), click-to-call enabled on mobile (tel links), and an exit-intent appointment popup prompting booking/WhatsApp (desktop via mouse-leave; mobile via reasonable alternative such as delayed prompt or scroll threshold).",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-on-page-seo-basics-semantic-headings-section-copy-that-naturally-includes-the-provided-target-keywords-without-keyword-stuffing-and-ensure-the-page-includes-the-specified-meta-title-and-meta-description",
+      "title": "Implement on-page SEO basics: semantic headings, section copy that naturally includes the provided target keywords (without keyword stuffing), and ensure the page includes the specified meta title and meta description.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-json-ld-schema-markup-in-the-page-head-for-both-localbusiness-and-medicalclinic-using-the-clinic-name-address-phone-number-and-relevant-business-type-fields",
+      "title": "Add JSON-LD schema markup in the page head for both LocalBusiness and MedicalClinic, using the clinic name, address, phone number, and relevant business type fields.",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-site-is-fully-responsive-mobile-first-and-optimized-for-fast-loading-aiming-for-2-5s-perceived-load-by-keeping-assets-optimized-and-avoiding-unnecessary-heavy-libraries",
+      "title": "Ensure the site is fully responsive (mobile-first) and optimized for fast loading, aiming for <2.5s perceived load by keeping assets optimized and avoiding unnecessary heavy libraries.",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-provided-uploaded-logo-image-to-the-site-branding-header-footer-and-ensure-the-chosen-teal-deep-blue-accent-colors-visually-match-the-logo-palette",
+      "title": "Add the provided uploaded logo image to the site branding (header/footer) and ensure the chosen teal/deep blue accent colors visually match the logo palette.",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create website layout/sections: Hero, About, Services grid, Why Choose Us, Appointment Booking, Google Map, Testimonials, Contact, Footer",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Implement conversion CTAs: Book Appointment, WhatsApp Now, click-to-call, sticky header CTA, floating WhatsApp button, exit-intent appointment popup, trust badges",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Build appointment booking form (name/phone/email/treatment dropdown/date/message) with WhatsApp redirect option and confirmation message; mobile optimized",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Local SEO setup for Hyderabad: optimized meta title/description, target keywords, and on-page SEO structure",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Add schema markup for LocalBusiness and MedicalClinic",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Embed Google Maps for provided clinic address and add location heading/content",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Design system requirements: clean premium medical aesthetic, white + teal/deep blue palette, rounded corners (12–16px), subtle shadows/hover, smooth scroll animations, modern sans-serif fonts",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Services content modules with icons, short descriptions, and per-service 'Book Now' mini CTA for listed dental services",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Add testimonials section with 3–5 testimonials including star ratings",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Performance and responsiveness requirements: mobile-first responsive build and fast loading target (<2.5s)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-19",
+      "summary": "Backend: Implement storage and retrieval for appointment requests in the single Motoko actor, including a type for appointment requests, a create method (called by the frontend), and an admin-friendly list method for viewing submissions (no external database).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Versadent Dental & Orthodontic Center Website",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

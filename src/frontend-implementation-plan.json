@@ -1,0 +1,492 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Versadent single-page conversion website (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement a single-page marketing site with the required section order and anchor navigation.",
+      "acceptanceCriteria": [
+        "All listed sections are present on a single page and reachable via header navigation anchors.",
+        "Section order matches the requested structure.",
+        "All user-facing text is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the single-page layout composing sections in the required order and exposing stable anchor ids for navigation (Hero, About, Services, Why Choose Us, Appointment Booking, Google Map, Testimonials, Contact, Footer)."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "create",
+          "description": "Create a header component with anchor-based navigation links to each section plus a persistent Book Appointment button that scrolls to the booking section."
+        },
+        {
+          "path": "frontend/src/components/sections/HeroSection.tsx",
+          "operation": "create",
+          "description": "Create Hero section component (structure only; detailed content/CTAs handled in REQ-3)."
+        },
+        {
+          "path": "frontend/src/components/sections/AboutSection.tsx",
+          "operation": "create",
+          "description": "Create About section component shell and wire into App section order."
+        },
+        {
+          "path": "frontend/src/components/sections/ServicesSection.tsx",
+          "operation": "create",
+          "description": "Create Services section component shell and wire into App section order."
+        },
+        {
+          "path": "frontend/src/components/sections/WhyChooseUsSection.tsx",
+          "operation": "create",
+          "description": "Create Why Choose Us section component shell and wire into App section order."
+        },
+        {
+          "path": "frontend/src/components/sections/AppointmentBookingSection.tsx",
+          "operation": "create",
+          "description": "Create Appointment Booking section component shell and wire into App section order (form behavior implemented in REQ-8)."
+        },
+        {
+          "path": "frontend/src/components/sections/MapSection.tsx",
+          "operation": "create",
+          "description": "Create Google Map section component shell and wire into App section order."
+        },
+        {
+          "path": "frontend/src/components/sections/TestimonialsSection.tsx",
+          "operation": "create",
+          "description": "Create Testimonials section component shell and wire into App section order."
+        },
+        {
+          "path": "frontend/src/components/sections/ContactSection.tsx",
+          "operation": "create",
+          "description": "Create Contact section component shell and wire into App section order."
+        },
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "create",
+          "description": "Create Footer component shell with anchors and placeholder privacy policy entry (detailed content in REQ-13) and wire into App section order."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Apply the clean premium medical design system, smooth scroll, hover states, and subtle in-view animations site-wide.",
+      "acceptanceCriteria": [
+        "Visual styling is consistently applied across sections (buttons, cards, inputs, headers).",
+        "Primary CTAs and links have hover/focus states and meet accessible contrast guidelines as much as feasible with the palette.",
+        "Smooth scrolling to anchors works and sections animate subtly when entering the viewport (no distracting motion)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Add Tailwind base layers and define site-wide CSS variables for teal/deep blue palette, backgrounds, foregrounds, radius (12–16px), and soft shadows; include global smooth scroll and anchor offset (scroll-padding-top) styling."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust theme extension (if needed) to support the Versadent palette, spacing, and shadows while keeping the existing shadcn/Tailwind variable-driven approach."
+        },
+        {
+          "path": "frontend/src/hooks/useInViewAnimation.ts",
+          "operation": "create",
+          "description": "Add a small IntersectionObserver-based hook to trigger subtle in-view animations on section content without heavy libraries."
+        },
+        {
+          "path": "frontend/src/components/ui/InView.tsx",
+          "operation": "create",
+          "description": "Create a lightweight wrapper component that uses the in-view hook to apply subtle enter animations to children."
+        },
+        {
+          "path": "frontend/src/components/layout/PageLayout.tsx",
+          "operation": "create",
+          "description": "Add a layout wrapper to enforce consistent max-width, spacing, typography hierarchy, and reusable section padding across the page."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build the Hero section with banner image, required headline/subheadline, and 3 CTAs (book/WhatsApp/call).",
+      "acceptanceCriteria": [
+        "Book Appointment button scrolls/focuses the Appointment Booking section.",
+        "WhatsApp Now opens https://wa.me/ with the clinic phone number (+91 93468 21731) and a prefilled text referencing appointment request.",
+        "Call CTA uses a tel:+919346821731 link and is tappable on mobile."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/versadent-hero.dim_1920x900.jpg",
+          "operation": "create",
+          "description": "Add the generated Bright, clean dental clinic hero banner image asset at this exact path/filename for the Hero section."
+        },
+        {
+          "path": "frontend/public/assets/generated/versadent-pattern.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated minimal medical abstract background pattern asset at this exact path/filename for subtle background accents."
+        },
+        {
+          "path": "frontend/src/lib/clinicInfo.ts",
+          "operation": "create",
+          "description": "Centralize clinic constants (name, phone, WhatsApp number/link builder, address, and prefilled WhatsApp message templates) for consistent use across Hero, Contact, and Booking flows."
+        },
+        {
+          "path": "frontend/src/components/sections/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Implement Hero content using the generated hero image and pattern; render the exact requested headline/subheadline; add CTAs (anchor scroll to booking, WhatsApp deep link with prefilled message, tel link). Use shadcn-ui components (e.g., Button) for consistent styling—Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire Hero CTA scroll behavior to the Appointment Booking section (e.g., via refs and anchor ids) to ensure consistent behavior across header and hero actions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Add a sticky header with nav + persistent Book Appointment button and a floating WhatsApp button.",
+      "acceptanceCriteria": [
+        "Header remains visible on scroll and does not cover anchored sections (offset handled).",
+        "Floating WhatsApp button remains visible across sections without blocking important UI on common mobile widths.",
+        "Both sticky CTAs function correctly (scroll to booking / open WhatsApp)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Make the header sticky, add anchor links, and include a persistent Book Appointment button that scrolls to the booking section. Use shadcn-ui components where helpful—Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/conversion/FloatingWhatsAppButton.tsx",
+          "operation": "create",
+          "description": "Create a floating bottom-right WhatsApp CTA that opens a wa.me link to +91 93468 21731 with a short prefilled message. Use shadcn-ui Button (or composed styling) for consistent look—Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Render the floating WhatsApp button globally so it is visible across all sections and ensure it doesn’t overlap critical UI on small screens."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Ensure global scroll offset for anchored navigation (e.g., scroll-padding-top) matches sticky header height so anchors are not covered."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement the About section with the requested title and trust-building paragraph covering the specified points.",
+      "acceptanceCriteria": [
+        "About section includes the requested title and covers all listed trust points in a short paragraph."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/AboutSection.tsx",
+          "operation": "modify",
+          "description": "Add the “About Versadent” title and concise English paragraph that explicitly mentions experienced dental professionals, advanced orthodontic treatments, patient-centered care, and modern equipment; keep copy trust-focused and non-absolute."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create a responsive Services grid with 8 service cards including icons, short descriptions, and Book Now that preselects treatment in the booking form.",
+      "acceptanceCriteria": [
+        "Services are displayed as a grid that collapses appropriately on mobile (e.g., 1 column on small screens).",
+        "Each service card contains an icon, description, and Book Now CTA.",
+        "Clicking a service Book Now scrolls to the booking form and sets the Treatment Required dropdown value to that service."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/ServicesSection.tsx",
+          "operation": "modify",
+          "description": "Implement the responsive grid of 8 service cards with icons, 2–3 line descriptions, and a Book Now CTA. Use shadcn-ui Card/Button components for consistent card and CTA styling—Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/services.ts",
+          "operation": "create",
+          "description": "Define the services list (names, descriptions, icon identifiers) in one place for reuse across Services, Footer services list, and booking dropdown values."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add shared state/handlers so Services “Book Now” scrolls to booking and preselects the corresponding treatment in the Appointment Booking form."
+        },
+        {
+          "path": "frontend/src/components/sections/AppointmentBookingSection.tsx",
+          "operation": "modify",
+          "description": "Accept a selectedTreatment prop (or equivalent) and bind it to the Treatment Required dropdown default/controlled value so it can be preselected from Services."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Implement “Why Choose Us” section with six icon bullet points.",
+      "acceptanceCriteria": [
+        "All six bullets are present with icons and readable copy.",
+        "Layout remains scannable on mobile and desktop."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/WhyChooseUsSection.tsx",
+          "operation": "modify",
+          "description": "Render the six requested points (Experienced Doctors; Advanced Technology; Sterilized Equipment; Affordable Pricing; Personalized Treatment Plans; Emergency Dental Care) as icon bullets with responsive layout and clear hierarchy."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Build the appointment booking form UI with validation, backend submission, on-page confirmation, and WhatsApp redirect option.",
+      "acceptanceCriteria": [
+        "All requested fields exist with basic validation (required fields and sensible formats for phone/email).",
+        "Submitting the form persists the request via Motoko backend methods and returns a success response.",
+        "After success, the UI shows a confirmation state/message and offers a WhatsApp redirect with a prefilled message containing the submitted fields.",
+        "The form is usable on mobile (no horizontal scrolling, adequate tap targets)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useCreateAppointmentRequest.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook that calls the backend createAppointmentRequest capability via useActor(), returning success/error state for the booking form."
+        },
+        {
+          "path": "frontend/src/components/sections/AppointmentBookingSection.tsx",
+          "operation": "modify",
+          "description": "Implement the mobile-optimized form fields (Name, Phone, Email, Treatment Required dropdown, Preferred Date, Message) with basic validation; submit via the create appointment hook; show an on-page confirmation state and provide a WhatsApp redirect option with a prefilled summary message. Use shadcn-ui form inputs/select/dialog components where helpful—Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/whatsapp.ts",
+          "operation": "create",
+          "description": "Add helper(s) to build safe, URL-encoded wa.me links and compose a prefilled appointment summary message from submitted form details."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Embed Google Maps section with required heading and provided address.",
+      "acceptanceCriteria": [
+        "Map is embedded via an iframe (or equivalent embed) and renders on mobile and desktop.",
+        "The section displays the requested heading and the embedded map corresponds to the provided address as closely as possible using the embed URL."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/MapSection.tsx",
+          "operation": "modify",
+          "description": "Implement the map section heading and embed a Google Maps iframe using an embed URL that matches the provided address as closely as possible; ensure responsive sizing and accessible title attributes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Add a responsive Testimonials section with 3–5 realistic placeholder-safe testimonials including star ratings and names/initials.",
+      "acceptanceCriteria": [
+        "At least 3 testimonials are shown, each with a visible star rating indicator.",
+        "Testimonials layout is responsive and consistent with the site design system."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/TestimonialsSection.tsx",
+          "operation": "modify",
+          "description": "Render 3–5 placeholder-safe testimonials with star rating indicator and initials/names; avoid claims of verifiable medical outcomes. Use shadcn-ui Card components (or equivalent composition) for consistent styling—Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/testimonials.ts",
+          "operation": "create",
+          "description": "Add a static testimonials list data file for clean separation and easy future edits."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Implement Contact section with full address, click-to-call phone, WhatsApp button, and working hours (placeholders allowed).",
+      "acceptanceCriteria": [
+        "Phone number is a tel: link and WhatsApp is a wa.me link with the correct number.",
+        "Full address matches the provided address text.",
+        "Working hours are displayed in a clean format; if placeholders are used, they are clearly marked as such."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/ContactSection.tsx",
+          "operation": "modify",
+          "description": "Display the full provided address, a tel link for +91 93468 21731, a WhatsApp button to wa.me for the same number, and clearly labeled placeholder working hours if exact hours are unknown. Use shadcn-ui Button for CTAs if applicable—Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/clinicInfo.ts",
+          "operation": "modify",
+          "description": "Ensure clinic address/phone/WhatsApp info is centralized and reused in Contact/Map/Booking/CTAs to prevent inconsistencies."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Create a footer with quick links, services list, contact info, social placeholders, copyright, and a Privacy Policy link (placeholder).",
+      "acceptanceCriteria": [
+        "Footer includes all requested groups and links work (anchors scroll; Privacy Policy opens a placeholder page/section)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "modify",
+          "description": "Implement footer groups: quick links (anchors), services list (from shared services data), contact info (address/phone), social media placeholders, copyright, and a Privacy Policy link."
+        },
+        {
+          "path": "frontend/src/components/legal/PrivacyPolicyDialog.tsx",
+          "operation": "create",
+          "description": "Implement a placeholder Privacy Policy modal using shadcn-ui Dialog to avoid adding new routes/pages—Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "modify",
+          "description": "Wire the Privacy Policy link to open the PrivacyPolicyDialog modal and ensure it is keyboard-accessible."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Add conversion optimization elements: trust badges, click-to-call links, and an exit-intent appointment popup with CTAs.",
+      "acceptanceCriteria": [
+        "Trust badges are visible near primary conversion areas (hero and/or booking).",
+        "Exit-intent popup appears once per session (or with a cooldown) and contains clear CTAs to Book Appointment and WhatsApp.",
+        "Popup can be dismissed and does not block core navigation permanently."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/conversion/TrustBadges.tsx",
+          "operation": "create",
+          "description": "Create a small trust badges component (sterilization/technology/experienced doctors style) that can be placed in Hero and/or near the booking form."
+        },
+        {
+          "path": "frontend/src/components/sections/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Add TrustBadges near the primary Hero CTAs without cluttering the layout."
+        },
+        {
+          "path": "frontend/src/components/sections/AppointmentBookingSection.tsx",
+          "operation": "modify",
+          "description": "Reinforce conversion elements near the form (e.g., a compact trust row and repeat click-to-call/WhatsApp options) while keeping mobile layout clean."
+        },
+        {
+          "path": "frontend/src/hooks/useExitIntentPrompt.ts",
+          "operation": "create",
+          "description": "Add a hook to trigger an exit-intent prompt once per session (desktop: mouse leave; mobile: delayed or scroll threshold) with cooldown/session guard."
+        },
+        {
+          "path": "frontend/src/components/conversion/ExitIntentPopup.tsx",
+          "operation": "create",
+          "description": "Create a dismissible popup/modal with CTAs to scroll to booking and open WhatsApp. Use shadcn-ui Dialog for consistent accessibility—Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ExitIntentPopup at the app level so it can appear across the single page and scroll to the booking section when Book Appointment is clicked."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Implement on-page SEO basics: semantic headings, natural keyword usage, and required meta title/description.",
+      "acceptanceCriteria": [
+        "Document title equals: “Versadent Dental & Orthodontic Clinic in Hyderabad | Book Appointment”.",
+        "Meta description equals the provided description text.",
+        "Page uses a clear H1 in the hero and logical H2s for major sections.",
+        "Target keywords appear naturally in relevant sections (e.g., services/why choose/contact), without repetitive stuffing."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Set the document title to the provided meta title and add the provided meta description tag; ensure HTML lang remains 'en'."
+        },
+        {
+          "path": "frontend/src/components/sections/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Ensure the Hero headline is rendered as the page H1 and that section content stays in English."
+        },
+        {
+          "path": "frontend/src/components/sections/AboutSection.tsx",
+          "operation": "modify",
+          "description": "Add natural, non-stuffed mentions of relevant local SEO terms where appropriate (e.g., Hyderabad/Hastinapuram context) without making unverifiable claims."
+        },
+        {
+          "path": "frontend/src/components/sections/ServicesSection.tsx",
+          "operation": "modify",
+          "description": "Incorporate target keywords naturally in service names/descriptions (e.g., braces treatment Hyderabad, dental implants Hyderabad, root canal treatment Hyderabad) without repetition."
+        },
+        {
+          "path": "frontend/src/components/sections/ContactSection.tsx",
+          "operation": "modify",
+          "description": "Include local context terms (e.g., dental clinic in Hastinapuram / best dentist in Hyderabad phrased carefully) in a natural way without keyword stuffing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Add JSON-LD schema markup for LocalBusiness and MedicalClinic in the page head.",
+      "acceptanceCriteria": [
+        "Page source contains valid JSON-LD scripts for LocalBusiness and MedicalClinic.",
+        "Schema includes at minimum: name, address, telephone, and a reasonable category/type for a dental/medical clinic."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add two JSON-LD script tags (LocalBusiness and MedicalClinic) using Versadent name, provided address, and phone number; ensure JSON is valid and placed in the head."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Ensure responsive, mobile-first layout and optimize for fast loading by keeping assets lean and avoiding heavy libraries.",
+      "acceptanceCriteria": [
+        "All sections render correctly on common mobile widths (no clipped text, no overflow).",
+        "Hero image and any generated images are compressed appropriately (no excessively large files).",
+        "No obvious performance regressions such as unbounded re-renders or huge unoptimized images."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Ensure mobile-first composition and avoid unnecessary state re-renders (e.g., keep booking selection state minimal and localized where possible)."
+        },
+        {
+          "path": "frontend/src/components/sections/HeroSection.tsx",
+          "operation": "modify",
+          "description": "Render hero imagery responsively (appropriate sizes, avoid layout shift) and ensure the pattern is subtle and not heavy."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Add small global responsive typography/spacing tweaks (using Tailwind layers/utilities where possible) to prevent overflow and maintain readable hierarchy across devices."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Add the provided logo to site branding (header/footer) and match accents to its teal/deep blue palette.",
+      "acceptanceCriteria": [
+        "Logo is visible in the header and footer.",
+        "Primary buttons/accents use teal/deep blue that harmonize with the logo’s colors."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/versadent-logo-transparent.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the edited logo asset (from image.png with circular framing removed and transparent background) at this exact path/filename for use in header/footer branding."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Display the Versadent logo in the header (linking to the Hero/top anchor) and ensure it scales well on mobile."
+        },
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "modify",
+          "description": "Display the Versadent logo in the footer branding area along with clinic name and contact details."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Tune CSS variables for primary/accent colors to match the teal/deep blue tones of the provided logo while maintaining accessible contrast."
+        }
+      ]
+    }
+  ]
+}
